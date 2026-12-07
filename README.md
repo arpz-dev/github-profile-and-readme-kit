@@ -86,8 +86,8 @@ Read more on [owenou.com](https://owenou.com)
 <!-- Status badges -->
 [GitHub Actions workflow example](markdown-readme-kit/blank.yml)
 [![MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](markdown-readme-kit/LICENSE)
-![Last commit](https://img.shields.io/github/last-commit/arpz-dev/creative-ideas-for-the-profile)
-![Stars](https://img.shields.io/github/stars/arpz-dev/creative-ideas-for-the-profile?style=social)
+![Last commit](https://img.shields.io/github/last-commit/arpz-dev/github-profile-and-readme-kit)
+![Stars](https://img.shields.io/github/stars/arpz-dev/github-profile-and-readme-kit?style=social)
 
 <!-- Menu -->
 [🏷️ Badges](#kit-badges) · [📚 Repositories](#kit-repos) · [🎨 Visual elements](#kit-visual) · [⚖️ Licenses](#kit-licenses) · [📁 Structure](#kit-structure)
@@ -357,7 +357,7 @@ graph LR
 ### 📁 Repository structure
 
 ```text
-creative-ideas-for-the-profile/
+github-profile-and-readme-kit/
 ├── README.md                    # Ideas and README cheatsheet
 └── markdown-readme-kit/
     ├── LICENSE                  # MIT license for the imported kit
