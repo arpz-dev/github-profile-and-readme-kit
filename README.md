@@ -378,3 +378,13 @@ Distributed under the **MIT** license. See the [LICENSE](markdown-readme-kit/LIC
 Made with ☕ by [@ag-hp](https://github.com/ag-hp)
 
 </div>
+
+### GitHub | Commit message
+
+Formato: `tipo: descripción`
+
+- `feat`: nuevas funcionalidades o cambios significativos
+- `fix`: correcciones
+- `refactor`: reestructuración de código (sin cambiar funcionalidad)
+- `chore`: tareas de mantenimiento
+- `docs`: cambios en documentación
