@@ -90,7 +90,7 @@ Read more on [owenou.com](https://owenou.com)
 ![Stars](https://img.shields.io/github/stars/arpz-dev/github-profile-and-readme-kit?style=social)
 
 <!-- Menu -->
-[🏷️ Badges](#kit-badges) · [📚 Repositories](#kit-repos) · [🎨 Visual elements](#kit-visual) · [⚖️ Licenses](#kit-licenses) · [📁 Structure](#kit-structure)
+[🏷️ Badges](#kit-badges) · [📚 Repositories](#kit-repos) · [🎨 Visual elements](#kit-visual) · [🕹️ Arcade graphs](#kit-arcade) · [⚖️ Licenses](#kit-licenses) · [📁 Structure](#kit-structure)
 
 </div>
 
@@ -104,6 +104,7 @@ Read more on [owenou.com](https://owenou.com)
 | 🏷️ | **Badges** | Deploy buttons (Vercel, Render, Railway...) and repo status badges |
 | 📚 | **Repositories** | My projects, with links to GitHub and to their AI-generated docs |
 | 🎨 | **Visual elements** | Alerts, HTML centering, light/dark logo, collapsible sections and diagrams |
+| 🕹️ | **Arcade graphs** | Workflows that turn your contribution grid into Pac-Man, Breakout, Tetris and more |
 | ⚖️ | **Licenses** | Which one to pick and how to add it to your repo |
 
 <!-- Flow diagram -->
@@ -329,6 +330,572 @@ graph LR
 
 ---
 
+<!-- Arcade section -->
+<a name="kit-arcade"></a>
+
+### 🕹️ Arcade contribution graphs
+
+Turn your contribution grid into an animated retro game for your profile README, powered by [`abozanona/pacman-contribution-graph`](https://github.com/abozanona/pacman-contribution-graph). Each game is a self-contained block: pick one, a few, or all of them.
+
+```mermaid
+graph LR
+  A[📋 Copy the workflow] --> B[📁 .github/workflows/ in OWNER/OWNER] --> C[▶️ Run it from Actions] --> D[📄 Paste the README code]
+```
+
+> [!NOTE]
+> - Use them in your **profile repository** (`OWNER/OWNER`) and replace every `OWNER` with your username.
+> - No secrets needed: the default `GITHUB_TOKEN` is enough. Graphs refresh every day at 00:00 UTC.
+> - Each game publishes to **its own branch** (`output-pacman`, `output-breakout`…), so several games never overwrite each other.
+> - Want private repos to count? On your profile, open **Contribution settings** and turn on **Private contributions**.
+
+#### 👾 Pac-Man
+
+Pac-Man runs through your contribution grid and eats every commit. Workflow: [`arcade-workflows/pacman.yml`](arcade-workflows/pacman.yml)
+
+> [!TIP]
+> `player_style` controls how Pac-Man moves: `opportunistic` (default), `conservative` or `aggressive`.
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/pacman.yml</code></summary>
+
+```yaml
+name: Generate Pac-Man contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'pacman'
+          hide_month_labels: 'false'
+          player_style: 'opportunistic'   # opportunistic | conservative | aggressive
+
+      - name: Push SVGs to the output-pacman branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-pacman
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-pacman/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-pacman/pacman-contribution-graph.svg">
+  <img alt="Pac-Man contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-pacman/pacman-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 🧱 Breakout
+
+Your contributions become bricks that a bouncing ball breaks one by one. Workflow: [`arcade-workflows/breakout.yml`](arcade-workflows/breakout.yml)
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/breakout.yml</code></summary>
+
+```yaml
+name: Generate Breakout contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'breakout'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output-breakout branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-breakout
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-breakout/breakout-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-breakout/breakout-contribution-graph.svg">
+  <img alt="Breakout contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-breakout/breakout-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 🚀 Galaga
+
+A spaceship shoots down your contributions like an enemy fleet. Workflow: [`arcade-workflows/galaga.yml`](arcade-workflows/galaga.yml)
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/galaga.yml</code></summary>
+
+```yaml
+name: Generate Galaga contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'galaga'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output-galaga branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-galaga
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-galaga/galaga-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-galaga/galaga-contribution-graph.svg">
+  <img alt="Galaga contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-galaga/galaga-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 🫧 Puzzle Bobble
+
+Your contribution grid turns into bubbles that get popped. Workflow: [`arcade-workflows/puzzle-bobble.yml`](arcade-workflows/puzzle-bobble.yml)
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/puzzle-bobble.yml</code></summary>
+
+```yaml
+name: Generate Puzzle Bobble contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'puzzle-bobble'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output-puzzle-bobble branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-puzzle-bobble
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-puzzle-bobble/puzzle-bobble-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-puzzle-bobble/puzzle-bobble-contribution-graph.svg">
+  <img alt="Puzzle Bobble contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-puzzle-bobble/puzzle-bobble-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 💣 Bomberman
+
+Bombs blast through your contribution grid. Workflow: [`arcade-workflows/bomberman.yml`](arcade-workflows/bomberman.yml)
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/bomberman.yml</code></summary>
+
+```yaml
+name: Generate Bomberman contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'bomberman'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output-bomberman branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-bomberman
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-bomberman/bomberman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-bomberman/bomberman-contribution-graph.svg">
+  <img alt="Bomberman contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-bomberman/bomberman-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 🚩 Minesweeper
+
+Your contribution grid is cleared like a minesweeper board. Workflow: [`arcade-workflows/minesweeper.yml`](arcade-workflows/minesweeper.yml)
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/minesweeper.yml</code></summary>
+
+```yaml
+name: Generate Minesweeper contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'minesweeper'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output-minesweeper branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-minesweeper
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-minesweeper/minesweeper-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-minesweeper/minesweeper-contribution-graph.svg">
+  <img alt="Minesweeper contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-minesweeper/minesweeper-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 🐍 Snake
+
+A snake slithers across the grid and eats your contributions. Workflow: [`arcade-workflows/snake.yml`](arcade-workflows/snake.yml)
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/snake.yml</code></summary>
+
+```yaml
+name: Generate Snake contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'snake'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output-snake branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-snake
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-snake/snake-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-snake/snake-contribution-graph.svg">
+  <img alt="Snake contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-snake/snake-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 🟪 Tetris
+
+Your contributions fall and stack as tetrominoes. Workflow: [`arcade-workflows/tetris.yml`](arcade-workflows/tetris.yml)
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/tetris.yml</code></summary>
+
+```yaml
+name: Generate Tetris contribution graph
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'tetris'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output-tetris branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output-tetris
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-tetris/tetris-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output-tetris/tetris-contribution-graph.svg">
+  <img alt="Tetris contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output-tetris/tetris-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+#### 🎮 All games in one workflow
+
+Prefer a single file? This one generates all eight games into one `output` branch. Remove the games you don't want from the `games` list. Workflow: [`arcade-workflows/all-games.yml`](arcade-workflows/all-games.yml)
+
+> [!WARNING]
+> Use either this workflow **or** the individual ones for a given game, not both.
+
+<details>
+<summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/all-games.yml</code></summary>
+
+```yaml
+name: Generate arcade contribution graphs
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # every day at 00:00 UTC
+  workflow_dispatch:       # run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate contribution graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: 'pacman,breakout,galaga,puzzle-bobble,bomberman,minesweeper,snake,tetris'
+          hide_month_labels: 'false'
+
+      - name: Push SVGs to the output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+</details>
+
+<details>
+<summary>📋 <b>Copy the README code</b></summary>
+
+```html
+<!-- Pac-Man -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/pacman-contribution-graph.svg">
+  <img alt="Pac-Man contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/pacman-contribution-graph.svg">
+</picture>
+
+<!-- Breakout -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/breakout-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/breakout-contribution-graph.svg">
+  <img alt="Breakout contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/breakout-contribution-graph.svg">
+</picture>
+
+<!-- Galaga -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/galaga-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/galaga-contribution-graph.svg">
+  <img alt="Galaga contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/galaga-contribution-graph.svg">
+</picture>
+
+<!-- Puzzle Bobble -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/puzzle-bobble-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/puzzle-bobble-contribution-graph.svg">
+  <img alt="Puzzle Bobble contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/puzzle-bobble-contribution-graph.svg">
+</picture>
+
+<!-- Bomberman -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/bomberman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/bomberman-contribution-graph.svg">
+  <img alt="Bomberman contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/bomberman-contribution-graph.svg">
+</picture>
+
+<!-- Minesweeper -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/minesweeper-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/minesweeper-contribution-graph.svg">
+  <img alt="Minesweeper contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/minesweeper-contribution-graph.svg">
+</picture>
+
+<!-- Snake -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/snake-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/snake-contribution-graph.svg">
+  <img alt="Snake contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/snake-contribution-graph.svg">
+</picture>
+
+<!-- Tetris -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/tetris-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OWNER/OWNER/output/tetris-contribution-graph.svg">
+  <img alt="Tetris contribution graph" src="https://raw.githubusercontent.com/OWNER/OWNER/output/tetris-contribution-graph.svg">
+</picture>
+```
+
+</details>
+
+> [!TIP]
+> **Broken image?** The workflow hasn't run yet: run it from the **Actions** tab. **Permission error?** Go to **Settings → Actions → General → Workflow permissions** and choose **Read and write permissions**.
+
+---
+
 <!-- Licenses section -->
 <a name="kit-licenses"></a>
 
@@ -359,6 +926,16 @@ graph LR
 ```text
 github-profile-and-readme-kit/
 ├── README.md                    # Ideas and README cheatsheet
+├── arcade-workflows/            # Contribution graph games (copy to .github/workflows/)
+│   ├── pacman.yml
+│   ├── breakout.yml
+│   ├── galaga.yml
+│   ├── puzzle-bobble.yml
+│   ├── bomberman.yml
+│   ├── minesweeper.yml
+│   ├── snake.yml
+│   ├── tetris.yml
+│   └── all-games.yml            # All eight games in one workflow
 └── markdown-readme-kit/
     ├── LICENSE                  # MIT license for the imported kit
     └── blank.yml                # GitHub Actions workflow example
