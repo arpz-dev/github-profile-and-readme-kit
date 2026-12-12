@@ -346,11 +346,20 @@ graph LR
 > - Use them in your **profile repository** (`OWNER/OWNER`) and replace every `OWNER` with your username.
 > - No secrets needed: the default `GITHUB_TOKEN` is enough. Graphs refresh every day at 00:00 UTC.
 > - Each game publishes to **its own branch** (`output-pacman`, `output-breakout`…), so several games never overwrite each other.
+> - The previews below are live: [`arcade-preview.yml`](.github/workflows/arcade-preview.yml) regenerates them every day from this account's contributions.
 > - Want private repos to count? On your profile, open **Contribution settings** and turn on **Private contributions**.
 
 #### 👾 Pac-Man
 
 Pac-Man runs through your contribution grid and eats every commit. Workflow: [`arcade-workflows/pacman.yml`](arcade-workflows/pacman.yml)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/pacman-contribution-graph.svg">
+  <img alt="Pac-Man contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/pacman-contribution-graph.svg">
+</picture>
+</p>
 
 > [!TIP]
 > `player_style` controls how Pac-Man moves: `opportunistic` (default), `conservative` or `aggressive`.
@@ -410,6 +419,14 @@ jobs:
 
 Your contributions become bricks that a bouncing ball breaks one by one. Workflow: [`arcade-workflows/breakout.yml`](arcade-workflows/breakout.yml)
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/breakout-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/breakout-contribution-graph.svg">
+  <img alt="Breakout contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/breakout-contribution-graph.svg">
+</picture>
+</p>
+
 <details>
 <summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/breakout.yml</code></summary>
 
@@ -463,6 +480,14 @@ jobs:
 #### 🚀 Galaga
 
 A spaceship shoots down your contributions like an enemy fleet. Workflow: [`arcade-workflows/galaga.yml`](arcade-workflows/galaga.yml)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/galaga-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/galaga-contribution-graph.svg">
+  <img alt="Galaga contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/galaga-contribution-graph.svg">
+</picture>
+</p>
 
 <details>
 <summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/galaga.yml</code></summary>
@@ -518,6 +543,14 @@ jobs:
 
 Your contribution grid turns into bubbles that get popped. Workflow: [`arcade-workflows/puzzle-bobble.yml`](arcade-workflows/puzzle-bobble.yml)
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/puzzle-bobble-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/puzzle-bobble-contribution-graph.svg">
+  <img alt="Puzzle Bobble contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/puzzle-bobble-contribution-graph.svg">
+</picture>
+</p>
+
 <details>
 <summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/puzzle-bobble.yml</code></summary>
 
@@ -571,6 +604,14 @@ jobs:
 #### 💣 Bomberman
 
 Bombs blast through your contribution grid. Workflow: [`arcade-workflows/bomberman.yml`](arcade-workflows/bomberman.yml)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/bomberman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/bomberman-contribution-graph.svg">
+  <img alt="Bomberman contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/bomberman-contribution-graph.svg">
+</picture>
+</p>
 
 <details>
 <summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/bomberman.yml</code></summary>
@@ -626,6 +667,14 @@ jobs:
 
 Your contribution grid is cleared like a minesweeper board. Workflow: [`arcade-workflows/minesweeper.yml`](arcade-workflows/minesweeper.yml)
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/minesweeper-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/minesweeper-contribution-graph.svg">
+  <img alt="Minesweeper contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/minesweeper-contribution-graph.svg">
+</picture>
+</p>
+
 <details>
 <summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/minesweeper.yml</code></summary>
 
@@ -680,6 +729,14 @@ jobs:
 
 A snake slithers across the grid and eats your contributions. Workflow: [`arcade-workflows/snake.yml`](arcade-workflows/snake.yml)
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/snake-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/snake-contribution-graph.svg">
+  <img alt="Snake contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/snake-contribution-graph.svg">
+</picture>
+</p>
+
 <details>
 <summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/snake.yml</code></summary>
 
@@ -733,6 +790,14 @@ jobs:
 #### 🟪 Tetris
 
 Your contributions fall and stack as tetrominoes. Workflow: [`arcade-workflows/tetris.yml`](arcade-workflows/tetris.yml)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/tetris-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/tetris-contribution-graph.svg">
+  <img alt="Tetris contribution graph preview" src="https://raw.githubusercontent.com/arpz-dev/github-profile-and-readme-kit/output/tetris-contribution-graph.svg">
+</picture>
+</p>
 
 <details>
 <summary>⚙️ <b>Copy the workflow</b> → <code>.github/workflows/tetris.yml</code></summary>
@@ -925,6 +990,8 @@ jobs:
 
 ```text
 github-profile-and-readme-kit/
+├── .github/workflows/
+│   └── arcade-preview.yml       # Generates the previews shown in this README
 ├── README.md                    # Ideas and README cheatsheet
 ├── arcade-workflows/            # Contribution graph games (copy to .github/workflows/)
 │   ├── pacman.yml
